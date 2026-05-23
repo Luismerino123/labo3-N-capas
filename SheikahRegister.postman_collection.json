@@ -1,0 +1,254 @@
+{
+  "info": {
+    "name": "SheikahRegister API",
+    "description": "Colección de pruebas para el laboratorio SheikahRegister - Censo de Hyrule",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "specimenId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Crear Espécimen (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bokoblin\",\n  \"region\": \"Faron\",\n  \"dangerLevel\": 3,\n  \"isFriendly\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens"]
+        },
+        "description": "Registra un nuevo espécimen. Copia el 'id' de la respuesta y pégalo en la variable specimenId."
+      }
+    },
+    {
+      "name": "2. Crear Espécimen Amigable (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Korok\",\n  \"region\": \"Kokiri Forest\",\n  \"dangerLevel\": 0,\n  \"isFriendly\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens"]
+        },
+        "description": "Registra un segundo espécimen para tener datos de paginación."
+      }
+    },
+    {
+      "name": "3. Crear Espécimen Peligroso (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Lynel\",\n  \"region\": \"Hebra Mountains\",\n  \"dangerLevel\": 10,\n  \"isFriendly\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens"]
+        }
+      }
+    },
+    {
+      "name": "4. Crear con campos vacíos - Validación (POST 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"region\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens"]
+        },
+        "description": "Debe retornar 400 Bad Request con los mensajes de validación."
+      }
+    },
+    {
+      "name": "5. Obtener todos - Página 0, tamaño 10 (GET)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens?page=0&size=10&sortBy=name&sortOrder=asc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens"],
+          "query": [
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "10" },
+            { "key": "sortBy", "value": "name" },
+            { "key": "sortOrder", "value": "asc" }
+          ]
+        },
+        "description": "Paginación: página 0, 10 por página, ordenado por nombre ascendente."
+      }
+    },
+    {
+      "name": "6. Obtener todos - Ordenar por dangerLevel desc (GET)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens?page=0&size=2&sortBy=dangerLevel&sortOrder=desc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens"],
+          "query": [
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "2" },
+            { "key": "sortBy", "value": "dangerLevel" },
+            { "key": "sortOrder", "value": "desc" }
+          ]
+        },
+        "description": "Paginación con tamaño 2 para demostrar múltiples páginas, ordenado por nivel de peligro."
+      }
+    },
+    {
+      "name": "7. Obtener todos - Página 1 (GET)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens?page=1&size=2&sortBy=name&sortOrder=asc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "size", "value": "2" },
+            { "key": "sortBy", "value": "name" },
+            { "key": "sortOrder", "value": "asc" }
+          ]
+        },
+        "description": "Segunda página para demostrar la navegación entre páginas."
+      }
+    },
+    {
+      "name": "8. Obtener por ID (GET)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens/{{specimenId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens", "{{specimenId}}"]
+        },
+        "description": "Buscar un espécimen por su UUID. Reemplaza specimenId con un ID real obtenido del POST."
+      }
+    },
+    {
+      "name": "9. Obtener por ID inexistente - 404 (GET)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens/00000000-0000-0000-0000-000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens", "00000000-0000-0000-0000-000000000000"]
+        },
+        "description": "Debe retornar 404 Not Found con ApiErrorResponse: 'Specimen not found in Sheikah Slate records'."
+      }
+    },
+    {
+      "name": "10. Actualizar Espécimen (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bokoblin Rojo\",\n  \"region\": \"Death Mountain\",\n  \"dangerLevel\": 5,\n  \"isFriendly\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens/{{specimenId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens", "{{specimenId}}"]
+        },
+        "description": "Actualiza un espécimen existente. Usa el specimenId obtenido del POST."
+      }
+    },
+    {
+      "name": "11. Actualizar ID inexistente - 404 (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Fantasma\",\n  \"region\": \"Ninguna\",\n  \"dangerLevel\": 0,\n  \"isFriendly\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens/00000000-0000-0000-0000-000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens", "00000000-0000-0000-0000-000000000000"]
+        },
+        "description": "Debe retornar 404 Not Found."
+      }
+    },
+    {
+      "name": "12. Eliminar Espécimen (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens/{{specimenId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens", "{{specimenId}}"]
+        },
+        "description": "Elimina el espécimen y retorna sus datos en la respuesta."
+      }
+    },
+    {
+      "name": "13. Eliminar ID inexistente - 404 (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/specimens/00000000-0000-0000-0000-000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "specimens", "00000000-0000-0000-0000-000000000000"]
+        },
+        "description": "Debe retornar 404 Not Found."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/SheikahRegisterApplication.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/controllers/SpecimenController.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/dto/request/CreateSpecimenRequest.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/dto/request/UpdateSpecimenRequest.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/dto/response/ApiErrorResponse.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/dto/response/GeneralResponse.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/dto/response/PageableResponse.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/dto/response/SpecimenResponse.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/entities/Specimen.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/exceptions/GlobalExceptionHandler.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/exceptions/ResourceNotFoundException.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/mappers/SpecimenMapper.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/repositories/SpecimenRepository.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/services/SpecimenService.java
+/Users/luismerino/Desktop/labo3-N-capas/src/main/java/com/sheikah/register/services/SpecimenServiceImpl.java
